@@ -1,0 +1,7 @@
+:root { color-scheme: light dark; --pitch: #14532d; --chalk: #f7faf7; --flag: #facc15; --bg: #f7faf7; --ink: #142018; --line: #c9d6cc; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0f1a13; --ink: #e8f0ea; --line: #2c3f32; } }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+main { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .5rem; text-align: left; border-bottom: 1px solid var(--line); }
+button { padding: .6rem 1.2rem; font: inherit; font-weight: 700; background: var(--flag); color: #142018; border: 0; border-radius: 4px; cursor: pointer; }
