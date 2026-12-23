@@ -1,12 +1,19 @@
 import { readonly, ref, watch } from 'vue'
 import { difficulties } from '../data/difficulties'
 import { generateSquad } from '../engine/generateSquad'
+import realPlayers from '../data/realPlayers.json'
 
 const KEY = 'brasfooters:career'
 
 function load() {
   try {
-    return JSON.parse(localStorage.getItem(KEY))
+    const saved = JSON.parse(localStorage.getItem(KEY))
+    if (!saved) return null
+    if (!saved.version || saved.version < 2) {
+      // Carreira antiga: recria o elenco no formato novo (talento/energia).
+      return { ...saved, version: 2, players: generateSquad(), lineup: [], market: structuredClone(realPlayers) }
+    }
+    return saved
   } catch {
     return null
   }
@@ -25,7 +32,23 @@ watch(career, (value) => {
 export function useCareer() {
   function startCareer({ coach, leagueId, club, difficultyId }) {
     const { budget } = difficulties.find((d) => d.id === difficultyId)
-    career.value = { coach: coach.trim(), leagueId, club, difficultyId, budget, players: generateSquad() }
+    career.value = {
+      coach: coach.trim(),
+      leagueId,
+      club,
+      difficultyId,
+      budget,
+      version: 2,
+      players: generateSquad(),
+      lineup: [],
+      market: structuredClone(realPlayers),
+    }
   }
-  return { career: readonly(career), startCareer }
+
+  // Muta a carreira salva (só o jogo usa; fora é somente leitura).
+  function update(fn) {
+    if (career.value) fn(career.value)
+  }
+
+  return { career: readonly(career), startCareer, update }
 }

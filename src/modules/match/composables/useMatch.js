@@ -1,21 +1,27 @@
 import { ref, watch } from 'vue'
 import { useCareer } from '@/modules/career/composables/useCareer'
-import { leagues } from '@/modules/career/data/leagues'
-import { useSquad } from '@/modules/squad/composables/useSquad'
+import { useSquad, effectiveTalent } from '@/modules/squad/composables/useSquad'
 import { simulateMatch } from '../engine/simulate'
 
 const result = ref(null)
 
 export function useMatch() {
   const { career } = useCareer()
-  const { strength } = useSquad()
+  const { startersEffective, applyMatchWear, startersCount } = useSquad()
   watch(() => career.value?.players, () => (result.value = null))
 
   function play() {
+    if (startersCount.value < 11) return
     const { leagueId, club } = career.value
-    const rivals = leagues.find((l) => l.id === leagueId).clubs.filter((c) => c !== club)
+    const rivals = career.value.market
+      ? Object.keys(career.value.market).filter((c) => c !== club)
+      : []
     const rival = rivals[Math.floor(Math.random() * rivals.length)]
-    result.value = { club, rival, ...simulateMatch(strength.value, 70) }
+    const rivalStrength = Math.round(
+      (career.value.market?.[rival] ?? []).reduce((s, p) => s + p.t, 0) / 18 || 70,
+    )
+    result.value = { club, rival, ...simulateMatch(startersEffective.value, rivalStrength) }
+    applyMatchWear()
   }
-  return { result, play }
+  return { result, play, startersCount }
 }

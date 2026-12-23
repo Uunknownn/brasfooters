@@ -8,4 +8,8 @@ const { result, play } = useMatch()
   <p v-if="result" aria-live="polite">{{ result.club }} {{ result.home }} – {{ result.away }} {{ result.rival }}</p>
   <p v-else>Nenhuma partida disputada ainda.</p>
   <button type="button" @click="play">Jogar partida</button>
+  <p v-if="result">
+    Os 11 titulares desgastaram energia; o banco recuperou.
+    <RouterLink to="/squad">Ver elenco</RouterLink>
+  </p>
 </template>
