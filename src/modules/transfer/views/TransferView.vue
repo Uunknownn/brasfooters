@@ -5,6 +5,7 @@ import { formatEuros } from '@/modules/career/data/difficulties'
 import { useCareer } from '@/modules/career/composables/useCareer'
 import { useSquad } from '@/modules/squad/composables/useSquad'
 import { useTransfer } from '../composables/useTransfer'
+import InternationalSearch from '../components/InternationalSearch.vue'
 
 const { career } = useCareer()
 const { players } = useSquad()
@@ -65,6 +66,8 @@ function submitList(p) {
       </tbody>
     </table>
   </section>
+
+  <InternationalSearch />
 
   <section>
     <h2>Meus jogadores</h2>

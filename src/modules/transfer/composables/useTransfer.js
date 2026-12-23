@@ -32,6 +32,18 @@ export function useTransfer() {
     })
   }
 
+  // Contrata um jogador de clube que não faz parte das cinco ligas do jogo.
+  function buyWorld(club, target) {
+    const price = buyPrice(target)
+    if (price > career.value.budget) return
+    update((car) => {
+      const id = Math.max(0, ...car.players.map((x) => x.id)) + 1
+      car.players.push({ id, name: target.n, position: target.p, talent: target.t, energy: target.e, forSale: false, minPrice: 0 })
+      car.bought.push(`${club}|${target.n}`)
+      car.budget -= price
+    })
+  }
+
   // Coloca um jogador meu à venda e sorteia ofertas de clubes aleatórios
   // (podem ficar abaixo ou acima do preço mínimo exigido).
   function listForSale(playerId, minPrice) {
@@ -70,5 +82,5 @@ export function useTransfer() {
     offers.value = offers.value.filter((o) => o !== offer)
   }
 
-  return { selectedClub, marketSquad, buyPrice, buy, listForSale, offers, acceptOffer, rejectOffer }
+  return { selectedClub, marketSquad, buyPrice, buy, buyWorld, listForSale, offers, acceptOffer, rejectOffer }
 }

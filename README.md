@@ -17,3 +17,9 @@ npm run build
 ## Deploy
 
 Set **Settings → Pages → Source** to **GitHub Actions**. Every push to `main` then deploys.
+
+## Dados dos elencos
+
+Somente futebol masculino, gerados por `node scripts/build-data.mjs` a partir de
+[linha-de-fundo-brasileirao](https://github.com/pentecdw/linha-de-fundo-brasileirao) (valores de origem: Transfermarkt).
+O talento (overall) é uma estimativa dessa base.
