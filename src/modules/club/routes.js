@@ -1,1 +1,1 @@
-export default [{ path: '/', name: 'club', component: () => import('./views/ClubView.vue') }]
+export default [{ path: '/clube', name: 'club', component: () => import('./views/ClubView.vue') }]

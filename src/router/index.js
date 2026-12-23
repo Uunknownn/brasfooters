@@ -1,10 +1,18 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
+import careerRoutes from '@/modules/career/routes'
 import clubRoutes from '@/modules/club/routes'
 import squadRoutes from '@/modules/squad/routes'
 import matchRoutes from '@/modules/match/routes'
+import { useCareer } from '@/modules/career/composables/useCareer'
 
-// Hash history: GitHub Pages has no server-side rewrites.
-export default createRouter({
+// Hash history: o GitHub Pages não reescreve URLs no servidor.
+const router = createRouter({
   history: createWebHashHistory(),
-  routes: [...clubRoutes, ...squadRoutes, ...matchRoutes, { path: '/:path(.*)*', redirect: '/' }],
+  routes: [...careerRoutes, ...clubRoutes, ...squadRoutes, ...matchRoutes, { path: '/:path(.*)*', redirect: '/' }],
 })
+
+router.beforeEach((to) => {
+  if (to.name !== 'new-career' && !useCareer().career.value) return { name: 'new-career' }
+})
+
+export default router
